@@ -94,6 +94,13 @@ financial step. No agent assertion, runner cancellation or local stop establishe
 authoritative no-effect closure. Enforcement must cover the actual execution
 path: do not turn an `ACCEPT` result into a separate, unguarded bank-send call.
 
+## Can a registered agent pay again?
+
+[Replay a handoff with Concordium Testnet records](../concordium/README.md).
+Both active records pass the registry check. The host still holds the second
+request while the original outcome is unknown. The separate example uses
+saved public observations by default and makes live reads only with `--live`.
+
 ## Connect an actual workflow next
 
 Bring one workflow's original and replacement software paths, its identity

@@ -1,0 +1,46 @@
+{
+  "2306": {
+    "recorded_at": "2026-12-18T17:24:30+00:00",
+    "observation": {
+      "id": 2306,
+      "badge": "JyP9TvdPM283GKAUo1GGc",
+      "owner_digest": "a7adea359359d048131cb655e33fd4ca3f08cf686b57efd330f2f10aafc30513",
+      "uri_digest": "9b3c1a2889d908848098f8e803024b83ccc2328c605d13bdd5abb15c2ca200f2",
+      "card_digest": "0df21b036be13461dd2795a2eec03d9dd2afb5d382e6cec9420b8d88b9714d2d",
+      "status": "Active",
+      "status_active": true,
+      "badge_valid": true,
+      "issue_fields": []
+    }
+  },
+  "2314": {
+    "recorded_at": "2026-12-18T17:24:33+00:00",
+    "observation": {
+      "id": 2314,
+      "badge": "JyP9U5PEoE7TuK4iAiW4p",
+      "owner_digest": "a08e79d0bfd1078fbe337480b198de9a3c96fd9e8495048defd4a14c41861975",
+      "uri_digest": "f3c913f7ee1c75bbde60cc56bf6b487ccebfb87e6d9393f033275ee9914bc145",
+      "card_digest": "760a91935122cd7aae4eedf9aeb57ab3d005a9a177760cfc64a2c208c628b09a",
+      "status": "Active",
+      "status_active": true,
+      "badge_valid": true,
+      "issue_fields": []
+    }
+  },
+  "2304": {
+    "recorded_at": "2026-12-18T17:24:36+00:00",
+    "observation": {
+      "id": 2304,
+      "badge": "JyP9TtSRUy8Bc4gsvhYNL",
+      "owner_digest": "a7adea359359d048131cb655e33fd4ca3f08cf686b57efd330f2f10aafc30513",
+      "uri_digest": "f59db77a88df6b11926fdb8b4994984e23a4aed4e1791565f0ab5f21113c0236",
+      "card_digest": "d8420d7b8ad52f46bfde1675d30a32a8bf54e0c6903d3326224b88c767823033",
+      "status": "Revoked",
+      "status_active": false,
+      "badge_valid": false,
+      "issue_fields": [
+        "status"
+      ]
+    }
+  }
+}

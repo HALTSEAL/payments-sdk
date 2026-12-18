@@ -1,5 +1,7 @@
 """ADK boundary guards. Recording-client checks are not payment-engine proof."""
 import asyncio
+import json
+import subprocess
 from pathlib import Path
 import sys
 from threading import Event
@@ -141,6 +143,29 @@ class ADKToolGuards(unittest.IsolatedAsyncioTestCase):
                          "operation_id": "retained-operation", "route": "B", "approval_revision": 1}])
         self.assertEqual([tool.name for tool in self.adapter.tools()],
                          ["request_payment", "lookup_payment", "stop_payment_requests"])
+
+
+class ConcordiumExample(unittest.TestCase):
+    """Check the user-facing commands in isolation, with saved records only."""
+
+    def run_example(self, *args):
+        process = subprocess.run([sys.executable, *args], cwd=Path(__file__).resolve().parents[1],
+                                 timeout=90, capture_output=True, text=True)
+        self.assertEqual(process.returncode, 0, process.stderr)
+        return process.stdout
+
+    def test_registry_cases(self):
+        self.run_example("-m", "unittest", "discover", "-s", "examples/concordium", "-v")
+
+    def test_saved_handoff(self):
+        result = json.loads(self.run_example("examples/concordium/handoff.py"))
+        self.assertEqual(result["source"], "saved Testnet observations")
+        self.assertEqual(result["active_records"], [2306, 2314])
+        self.assertEqual(result["revoked_control"], 2304)
+        self.assertEqual((result["handoff"], result["outcome"]), ("HOLD", "UNKNOWN"))
+        self.assertEqual((result["dispatches"], result["lookup_redispatches"]), (1, 0))
+        self.assertIs(result["owner_authenticated"], False)
+        self.assertEqual(result["production"], "NO_GO")
 
 
 if __name__ == "__main__":
